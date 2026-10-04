@@ -159,19 +159,23 @@ const Bootcamps = () => {
         }
 
         .bootcamp-card {
-          background: var(--card-bg);
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border: 1px solid var(--border-color);
-          border-radius: 16px;
-          padding: 2.25rem;
+          border-radius: 20px;
+          padding: 2.5rem;
           position: relative;
-          transition: all 0.3s ease;
-          box-shadow: var(--shadow-light);
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+          overflow: hidden;
         }
 
         .bootcamp-card:hover {
           transform: translateY(-4px);
           border-color: var(--border-glow);
-          box-shadow: var(--shadow-medium);
+          box-shadow: 0 20px 40px -10px var(--shadow-medium),
+                      0 0 0 1px var(--border-glow);
         }
 
         .bootcamp-header {
@@ -374,8 +378,8 @@ const Bootcamps = () => {
 
         /* ── Dark Mode Tweaks ── */
         [data-theme="dark"] .bootcamp-card {
-          background: #141416;
-          border-color: #27272a;
+          background: rgba(15, 23, 42, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         [data-theme="dark"] .bootcamp-highlights {

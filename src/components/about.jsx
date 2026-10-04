@@ -166,12 +166,15 @@ const About = () => {
 
         /* ── Bio Card ── */
         .about-bio-card {
-          background: var(--card-bg);
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(16px);
+          -webkit-backdrop-filter: blur(16px);
           border: 1px solid var(--border-color);
-          border-radius: 16px;
-          padding: 2.5rem;
+          border-radius: 24px;
+          padding: 3rem;
           position: relative;
           overflow: hidden;
+          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
         }
 
         .about-bio-card::before {
@@ -180,6 +183,11 @@ const About = () => {
           top: 0; left: 0; right: 0;
           height: 1px;
           background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.2) 20%, rgba(15, 23, 42, 0.2) 80%, transparent);
+        }
+
+        [data-theme="dark"] .about-bio-card {
+          background: rgba(15, 23, 42, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         [data-theme="dark"] .about-bio-card::before {
@@ -225,9 +233,15 @@ const About = () => {
           gap: 0.6rem;
           margin: 1.5rem 0;
           padding: 1.25rem;
-          background: var(--bg-secondary);
-          border-radius: 12px;
+          background: rgba(15, 23, 42, 0.03);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+          border-radius: 16px;
           border: 1px solid var(--border-color);
+        }
+        
+        [data-theme="dark"] .bio-chips {
+          background: rgba(255, 255, 255, 0.03);
         }
 
         .bio-chip {
@@ -259,13 +273,21 @@ const About = () => {
         }
 
         .domain-card {
-          background: var(--card-bg);
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border: 1px solid var(--border-color);
-          border-radius: 12px;
-          padding: 1.25rem;
-          transition: all 0.2s ease;
+          border-radius: 16px;
+          padding: 1.5rem;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           position: relative;
           overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        [data-theme="dark"] .domain-card {
+          background: rgba(15, 23, 42, 0.3);
+          border-color: rgba(255, 255, 255, 0.05);
         }
 
         .domain-card::after {
@@ -316,10 +338,18 @@ const About = () => {
 
         /* ── Highlights ── */
         .highlights-card {
-          background: var(--card-bg);
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border: 1px solid var(--border-color);
-          border-radius: 12px;
+          border-radius: 16px;
           padding: 1.5rem;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        [data-theme="dark"] .highlights-card {
+          background: rgba(15, 23, 42, 0.3);
+          border-color: rgba(255, 255, 255, 0.05);
         }
 
         .highlights-heading {

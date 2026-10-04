@@ -161,7 +161,8 @@ const Experience = () => {
           right: 0;
           height: 0%;
           background: var(--accent-gradient);
-          transition: height 1.2s ease;
+          box-shadow: 0 0 10px var(--accent-primary);
+          transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .timeline-visible .timeline-track-fill {
@@ -211,37 +212,47 @@ const Experience = () => {
                       0 0 28px rgba(0, 0, 0, 0.1);
         }
 
-        /* ── Card ── */
         .exp-card {
-          background: var(--card-bg);
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
           border: 1px solid var(--border-color);
-          border-radius: 16px;
-          padding: 2rem;
+          border-radius: 20px;
+          padding: 2.5rem;
           position: relative;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           overflow: hidden;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        [data-theme="dark"] .exp-card {
+          background: rgba(15, 23, 42, 0.4);
+          border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .exp-card::before {
           content: '';
           position: absolute;
           top: 0; left: 0; bottom: 0;
-          width: 3px;
+          width: 4px;
           background: var(--accent-gradient);
-          border-radius: 3px 0 0 3px;
-          opacity: 0.5;
-          transition: opacity 0.3s ease;
+          border-radius: 4px 0 0 4px;
+          opacity: 0.3;
+          transition: all 0.4s ease;
         }
 
         .exp-card-active {
-          transform: translateY(-4px);
+          transform: translateY(-6px);
           border-color: var(--border-glow);
-          box-shadow: 0 20px 50px var(--shadow-medium),
+          box-shadow: 0 20px 40px -10px var(--shadow-medium),
                       0 0 0 1px var(--border-glow),
                       0 0 40px var(--shadow-glow);
         }
 
-        .exp-card-active::before { opacity: 1; }
+        .exp-card-active::before { 
+          opacity: 1; 
+          box-shadow: 0 0 20px var(--accent-primary);
+        }
 
         .exp-type-pill {
           position: absolute;
@@ -364,26 +375,26 @@ const Experience = () => {
         .exp-cert-btn {
           display: inline-flex;
           align-items: center;
-          gap: 0.45rem;
-          padding: 0.45rem 1rem;
-          font-size: 0.8rem;
+          gap: 0.5rem;
+          padding: 0.6rem 1.2rem;
+          font-size: 0.85rem;
           font-weight: 600;
           font-family: var(--font-sans);
           color: var(--text-primary);
-          background: var(--bg-secondary);
+          background: var(--bg-tertiary);
           border: 1px solid var(--border-color);
-          border-radius: 8px;
+          border-radius: 12px;
           text-decoration: none;
-          transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           cursor: pointer;
         }
 
         .exp-cert-btn:hover {
-          background: var(--btn-primary-bg);
-          color: var(--btn-primary-text);
-          border-color: var(--btn-primary-bg);
-          transform: translateY(-2px);
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+          background: var(--text-primary);
+          color: var(--bg-primary);
+          border-color: var(--text-primary);
+          transform: translateY(-3px);
+          box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
         }
 
         .cert-icon {

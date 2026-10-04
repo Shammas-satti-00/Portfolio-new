@@ -8,13 +8,13 @@ const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext)
 
   const navItems = [
-    { id: 'home',       label: 'Home',       icon: '🏠' },
-    { id: 'about',      label: 'About',      icon: '👤' },
-    { id: 'experience', label: 'Experience', icon: '💼' },
-    { id: 'projects',   label: 'Projects',   icon: '🎮' },
-    { id: 'skills',     label: 'Skills',     icon: '⚡' },
-    { id: 'bootcamps',  label: 'Bootcamps',  icon: '🏆' },
-    { id: 'contact',    label: 'Contact',    icon: '📧' },
+    { id: 'home',       label: 'Home' },
+    { id: 'about',      label: 'About' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects',   label: 'Projects' },
+    { id: 'skills',     label: 'Skills' },
+    { id: 'bootcamps',  label: 'Bootcamps' },
+    { id: 'contact',    label: 'Contact' },
   ]
 
   useEffect(() => {
@@ -56,7 +56,6 @@ const Navbar = () => {
               onClick={() => scrollToSection(item.id)}
               className={`nav-link ${activeSection === item.id ? 'nav-link-active' : ''}`}
             >
-              <span className="nav-link-icon">{item.icon}</span>
               <span className="nav-link-label">{item.label}</span>
               {activeSection === item.id && <span className="nav-indicator" />}
             </a>
@@ -99,57 +98,71 @@ const Navbar = () => {
           top: 0;
           left: 0;
           right: 0;
-          background: transparent;
-          backdrop-filter: none;
           z-index: 1000;
-          transition: all 0.35s ease;
-          padding: 1.1rem 0;
-          border-bottom: 1px solid transparent;
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          padding: 1.5rem 0;
+          pointer-events: none; /* Let clicks pass through empty space */
         }
 
         .navbar.scrolled {
-          background: var(--navbar-bg);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border-bottom-color: var(--border-color);
-          box-shadow: 0 1px 0 var(--border-color);
-          padding: 0.7rem 0;
+          padding: 1rem 0;
         }
 
         .nav-container {
-          max-width: 1200px;
+          max-width: 950px;
           margin: 0 auto;
-          padding: 0 24px;
+          padding: 0.75rem 1.5rem;
           display: flex;
           justify-content: space-between;
           align-items: center;
+          border-radius: 100px;
+          background: transparent;
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          border: 1px solid transparent;
+          pointer-events: auto; /* Re-enable clicks on the container */
+        }
+
+        .navbar.scrolled .nav-container {
+          background: var(--navbar-bg);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border: 1px solid var(--border-color);
+          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.2), 
+                      inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
         .nav-logo {
           font-size: 1.35rem;
-          font-weight: 700;
+          font-weight: 800;
           cursor: pointer;
           display: flex;
           align-items: center;
           gap: 2px;
           color: var(--text-primary);
           letter-spacing: -0.5px;
-          transition: opacity 0.2s;
+          transition: all 0.3s ease;
           user-select: none;
         }
 
-        .nav-logo:hover { opacity: 0.75; }
+        .nav-logo:hover {
+          transform: scale(1.05);
+        }
 
         .logo-bracket {
-          color: var(--text-primary);
+          color: var(--text-muted);
           font-family: var(--font-mono);
           font-weight: 600;
           font-size: 1.2rem;
+          transition: color 0.3s ease;
+        }
+        
+        .nav-logo:hover .logo-bracket {
+          color: var(--text-primary);
         }
 
         .nav-menu {
           display: flex;
-          gap: 0.2rem;
+          gap: 0.25rem;
           align-items: center;
         }
 
@@ -161,45 +174,29 @@ const Navbar = () => {
           color: var(--text-muted);
           text-decoration: none;
           font-weight: 500;
-          font-size: 0.88rem;
+          font-size: 0.9rem;
           cursor: pointer;
-          transition: color 0.2s ease, background 0.2s ease;
-          padding: 0.45rem 0.85rem;
-          border-radius: 8px;
-          letter-spacing: 0.01em;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          padding: 0.5rem 1.1rem;
+          border-radius: 100px;
+          letter-spacing: 0.02em;
           user-select: none;
-        }
-
-        .nav-link-icon {
-          font-size: 0.85rem;
-          opacity: 0.7;
-          transition: opacity 0.2s;
         }
 
         .nav-link:hover {
           color: var(--text-primary);
-          background: var(--bg-tertiary);
         }
-
-        .nav-link:hover .nav-link-icon { opacity: 1; }
 
         .nav-link-active {
-          color: var(--text-primary) !important;
-          background: var(--bg-tertiary) !important;
+          color: var(--bg-primary) !important;
+          background: var(--text-primary) !important;
           font-weight: 600;
+          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+          transform: translateY(-1px);
         }
 
-        .nav-link-active .nav-link-icon { opacity: 1; }
-
         .nav-indicator {
-          position: absolute;
-          bottom: -2px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 4px;
-          height: 4px;
-          border-radius: 50%;
-          background: var(--text-primary);
+          display: none;
         }
 
         /* ── Actions ── */
@@ -214,14 +211,14 @@ const Navbar = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
           border: 1px solid var(--border-color);
-          background: var(--bg-tertiary);
+          background: transparent;
           color: var(--text-secondary);
           cursor: pointer;
-          transition: all 0.25s ease;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           flex-shrink: 0;
         }
 
@@ -229,7 +226,7 @@ const Navbar = () => {
           background: var(--text-primary);
           color: var(--bg-primary);
           border-color: var(--text-primary);
-          transform: scale(1.08);
+          transform: rotate(15deg) scale(1.1);
         }
 
         .theme-toggle svg {
@@ -257,34 +254,58 @@ const Navbar = () => {
         .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
         .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -6px); }
 
+        @media (max-width: 900px) {
+          .nav-container {
+            margin: 0 1rem;
+            max-width: 100%;
+          }
+          
+          .nav-link {
+            padding: 0.5rem 0.8rem;
+            font-size: 0.85rem;
+          }
+        }
+
         @media (max-width: 768px) {
+          .navbar { padding: 1rem 0; }
+          .navbar.scrolled { padding: 0.5rem 0; }
+          
+          .nav-container {
+            border-radius: 16px;
+            padding: 0.75rem 1.25rem;
+          }
+
           .nav-menu {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: var(--navbar-bg);
-            backdrop-filter: blur(20px);
+            background: var(--bg-primary);
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 0.75rem;
-            transform: translateX(100%);
+            gap: 1rem;
+            transform: translateY(-100%);
             opacity: 0;
             visibility: hidden;
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
           }
 
           .nav-menu.active {
-            transform: translateX(0);
+            transform: translateY(0);
             opacity: 1;
             visibility: visible;
           }
 
-          .nav-link { font-size: 1.15rem; padding: 0.7rem 2rem; gap: 0.6rem; }
-          .nav-link-icon { font-size: 1.1rem; }
-          .nav-indicator { display: none; }
+          .nav-link { 
+            font-size: 1.25rem; 
+            padding: 0.75rem 2.5rem; 
+            width: 80%;
+            justify-content: center;
+            border-radius: 12px;
+          }
 
           .hamburger {
             display: flex;

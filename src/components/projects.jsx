@@ -227,7 +227,6 @@ const Projects = () => {
                     muted
                     loop
                     playsInline
-                    poster={project.image}
                   />
                 ) : (
                   <img src={project.image} alt={project.title} className="media-image" />
@@ -302,10 +301,18 @@ const Projects = () => {
         .filter-buttons {
           display: flex;
           gap: 0.25rem;
-          background: var(--card-bg);
-          padding: 4px;
-          border-radius: 10px;
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          padding: 6px;
+          border-radius: 12px;
           border: 1px solid var(--border-color);
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        [data-theme="dark"] .filter-buttons {
+          background: rgba(15, 23, 42, 0.4);
+          border-color: rgba(255, 255, 255, 0.05);
         }
 
         .filter-btn {
@@ -351,17 +358,24 @@ const Projects = () => {
         }
 
         .project-card {
-          background: transparent;
-          border: none;
-          border-bottom: 2px solid var(--text-primary);
-          border-radius: 0;
+          background: rgba(15, 23, 42, 0.02);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid var(--border-color);
+          border-radius: 20px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          transition: all 0.4s ease;
+          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           padding-bottom: 1.5rem;
           opacity: 0;
           transform: translateY(20px);
+          box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+        
+        [data-theme="dark"] .project-card {
+          background: rgba(15, 23, 42, 0.3);
+          border-color: rgba(255, 255, 255, 0.05);
         }
 
         .project-card:hover {
@@ -373,7 +387,7 @@ const Projects = () => {
           height: 250px;
           width: 100%;
           margin: 0 0 1.5rem 0;
-          border-radius: 0;
+          border-radius: 20px 20px 0 0;
           overflow: hidden;
         }
 
@@ -428,7 +442,7 @@ const Projects = () => {
         }
 
         .card-body {
-          padding: 0;
+          padding: 0 1.5rem;
           display: flex;
           flex-direction: column;
           flex-grow: 1;
