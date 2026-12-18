@@ -6,9 +6,9 @@ const Hero = () => {
   const [imageError, setImageError] = useState(false)
 
   const roles = [
-    "Game Engineering",
-    "Interactive Media",
-    "Physics & Systems"
+    "Unity Game Dev",
+    "Gameplay Systems",
+    "Physics & WebGL"
   ]
 
   useEffect(() => {
@@ -44,7 +44,7 @@ const Hero = () => {
               Specializing in <span className="animated-text">{roles[currentTextIndex]}</span>
             </h2>
             <p className="hero-description">
-              A computer science graduate bridging the gap between rigorous game engineering and creative interactive design. Building optimized gameplay systems, immersive mechanics, and exploring the future of interactive media.
+              Computer Science graduate focused on Unity, C#, and gameplay programming. I build physics-based systems, multiplayer prototypes, and playable 2D/3D games.
             </p>
 
             <div className="hero-buttons">
@@ -56,13 +56,13 @@ const Hero = () => {
               </button>
               <button
                 className="btn btn-secondary"
-                onClick={() => window.open('https://github.com/Shammas-satti-00', '_blank')}
+                onClick={() => window.open('https://github.com/Shammas-satti-00', '_blank', 'noopener,noreferrer')}
               >
                 GitHub
               </button>
               <button
                 className="btn btn-secondary"
-                onClick={() => window.open('https://www.linkedin.com/in/shammas-satti00/', '_blank')}
+                onClick={() => window.open('https://www.linkedin.com/in/shammas-satti00/', '_blank', 'noopener,noreferrer')}
               >
                 LinkedIn
               </button>
@@ -77,7 +77,7 @@ const Hero = () => {
               <div className="profile-container">
                 {!imageError ? (
                   <img
-                    src="/profile-image.jpeg"
+                    src="/profile-image.png"
                     alt="Shammas - Game Developer"
                     className="profile-image"
                     onError={handleImageError}
@@ -195,25 +195,27 @@ const Hero = () => {
 
         .btn {
           padding: 0.75rem 1.5rem;
-          border-radius: 8px;
-          font-weight: 600;
-          font-size: 0.9rem;
+          border-radius: 4px;
+          font-weight: 700;
+          font-size: 0.88rem;
           font-family: var(--font-sans);
           transition: all 0.2s ease;
           border: 1px solid transparent;
           cursor: pointer;
-          letter-spacing: -0.01em;
+          letter-spacing: 0.02em;
         }
 
         .btn-primary {
-          background: var(--text-primary);
-          color: white;
+          background: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+          border-color: var(--btn-primary-bg);
         }
 
         .btn-primary:hover {
-          background: #334155;
+          background: var(--btn-primary-hover);
+          border-color: var(--btn-primary-hover);
           transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          box-shadow: var(--shadow-medium);
         }
 
         .btn-secondary {
@@ -245,9 +247,9 @@ const Hero = () => {
           width: 380px; height: 380px;
           border-radius: 24px;
           overflow: hidden;
-          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+          box-shadow: var(--shadow-glow);
           z-index: 1;
-          border: 6px solid white;
+          border: 4px solid var(--card-bg);
         }
 
         .profile-image {
@@ -277,7 +279,7 @@ const Hero = () => {
 
         .hero-dot-2 {
           width: 48px; height: 48px;
-          background: #dde8f5;
+          background: var(--bg-tertiary);
           bottom: -16px; left: -16px;
           animation: floatBob 6s 1s ease-in-out infinite;
         }

@@ -16,6 +16,22 @@ const Experience = () => {
 
   const experiences = [
     {
+      role: 'Freelance Game Developer',
+      company: 'Upwork',
+      location: 'Remote',
+      period: 'Aug 2026 – Present',
+      type: 'Freelance',
+      color: '#10b981',
+      icon: '⚽',
+      tags: ['Unity', 'C#', 'WebGL', 'Blockchain', 'Smart Contracts'],
+      points: [
+        'Built and delivered an online football game in Unity and C# for a remote client.',
+        'Worked as an Associate Game Developer alongside a senior dev on a WebGL blockchain game.',
+        'Assisted with smart contract integration workflows and WebGL gameplay build checks.',
+        'Handled client feedback, bug fixes, and milestone deliveries remotely.',
+      ],
+    },
+    {
       role: 'Unity Game Developer',
       company: 'Plasma IT Solutions',
       location: 'Rawalpindi, Pakistan',
@@ -24,12 +40,12 @@ const Experience = () => {
       color: '#3b82f6',
       icon: '✈️',
       certificateUrl: '/plasma.pdf',
-      tags: ['Unity 3D', 'C#', 'Physics Sim', 'Flight Controls'],
+      tags: ['Unity 3D', 'C#', 'Flight Physics', 'Unity Profiler'],
       points: [
-        'Developed flight simulation physics, aerodynamics, and 6-DOF controls in C#.',
-        'Optimized memory and draw calls using Unity Profiler to sustain 60+ FPS.',
-        'Designed aerial mission objectives, checkpoint pacing, and level progression.',
-        'Tuned flight responsiveness, camera tracking, and audiovisual flight feel.',
+        'Built core aircraft controls and flight physics for Airplane Skybound Simulator (Google Play).',
+        'Implemented mission flow, waypoint navigation, checkpoints, and gameplay UI.',
+        'Optimized 3D environments and draw calls using Unity Profiler for low-end devices.',
+        'Worked with designers and artists to debug, polish, and ship playable builds.',
       ],
     },
     {
@@ -41,12 +57,12 @@ const Experience = () => {
       color: '#06b6d4',
       icon: '🎮',
       certificateUrl: '/veeivs.pdf',
-      tags: ['Unity', 'C#', 'Photon PUN', 'Optimization'],
+      tags: ['Unity 3D', 'C#', 'Modular Weapons', 'Level Streaming'],
       points: [
-        'Engineered modular C# weapon mechanics with projectile physics and cooldowns.',
-        'Programmed enemy AI with Finite State Machines and chunk-based level loading.',
-        'Designed 3D level layouts, obstacle placements, and tactical combat arenas.',
-        'Balanced weapon feedback, difficulty curves, and combat encounter pacing.',
+        'Built core gameplay features for Mars Vanguard (Google Play) in a two-dev team.',
+        'Implemented modular weapon systems with rotation, cooldowns, and firing VFX.',
+        'Set up chunk-based 3D level layouts to keep scenes organized and smooth.',
+        'Tracked down bugs and balance issues with Unity Profiler, logs, and playtesting.',
       ],
     },
   ]
@@ -56,7 +72,7 @@ const Experience = () => {
       <div className="section-container">
         <h2 className="section-title">Work Experience</h2>
         <p className="section-subtitle">
-          Professional game development roles where I shipped real products and contributed to live titles.
+          Roles, internships, and freelance projects I have worked on so far.
         </p>
 
         <div className={`exp-timeline ${isVisible ? 'timeline-visible' : ''}`}>

@@ -14,19 +14,19 @@ const About = () => {
   }, [])
 
   const coreDomains = [
-    { title: 'Gameplay Systems', desc: 'Responsive player mechanics, modular weapons, and core game loops.', icon: '🎮', color: '#0f172a' },
-    { title: 'Physics & Simulation', desc: 'Realistic flight controls, physics movement, and environment checkpoints.', icon: '✈️', color: '#3b82f6' },
-    { title: 'Game Design', desc: 'Level layouts, combat pacing, player progression, and intuitive game feel.', icon: '🎯', color: '#f59e0b' },
-    { title: 'Multiplayer Dev', desc: 'Online lobbies and real-time state sync using Photon PUN.', icon: '🌐', color: '#10b981' },
+    { title: 'Gameplay Systems', desc: 'Player controllers, modular weapons, and core game loops in C#.', icon: '🎮', color: '#0f172a' },
+    { title: 'Physics & Simulation', desc: 'Flight handling, vehicle movement, checkpoints, and mission flow.', icon: '✈️', color: '#3b82f6' },
+    { title: 'Game Design', desc: 'Level layouts, combat pacing, difficulty balance, and controls.', icon: '🎯', color: '#f59e0b' },
+    { title: 'Multiplayer & WebGL', desc: 'Photon PUN lobbies and browser-based 3D games with Three.js.', icon: '🌐', color: '#10b981' },
   ]
 
   const highlights = [
-    'Game Development & Unity 3D',
-    'OpenGL & Custom Rendering',
-    'Intelligent AI Systems',
-    'Performance Optimization',
-    'Clean, Scalable Architecture',
-    'Code Review & Best Practices',
+    'Unity 3D / 2D & C#',
+    'Flight & Vehicle Physics',
+    'OpenGL & WebGL (Three.js)',
+    'Photon PUN Multiplayer',
+    'GOAP & State Machine AI',
+    'Profiling & Debugging',
   ]
 
   return (
@@ -34,7 +34,7 @@ const About = () => {
       <div className="section-container">
         <h2 className="section-title">About Me</h2>
         <p className="section-subtitle">
-          CS graduate turned gameplay engineer — building real systems that ship.
+          Computer Science graduate building games, simulations, and interactive apps.
         </p>
 
         <div className="about-layout">
@@ -44,13 +44,13 @@ const About = () => {
             <div className="about-bio-card">
               <div className="bio-label">Who I Am</div>
               <h3 className="bio-heading">
-                Crafting <span>immersive</span> experiences through code.
+                Building <span>games and systems</span> that play well.
               </h3>
               <p className="bio-body">
-                I'm Shammas-ul-Islam, a Computer Science graduate passionate about Unity game development, 3D graphics, and game physics. I enjoy designing systems, building gameplay prototypes, and creating optimized interactive experiences.
+                I&apos;m Shammas-ul-Islam, a Computer Science graduate working mainly with Unity, C#, and 3D gameplay systems. Most of my time goes into flight physics, combat mechanics, multiplayer prototypes, and shipping playable builds.
               </p>
               <p className="bio-body">
-                My technical foundation spans C++, C#, JavaScript, and Python, alongside frameworks like Unity 3D, React.js, and Flask, bridging gameplay engineering with modern software practices.
+                Outside Unity, I also work with C++, Python, JavaScript, React, and Flask, and recently started working on WebGL games and Solidity smart contract integrations.
               </p>
 
               {/* Info chips */}
@@ -70,25 +70,35 @@ const About = () => {
               </div>
 
               <div className="about-actions">
-                <button className="btn btn-primary" onClick={() => {
-                  const link = document.createElement('a')
-                  link.href = '/Shammas CV.pdf'
-                  link.download = 'Shammas_CV.pdf'
-                  link.click()
-                }}>
-                  📄 Download Resume
-                </button>
-                <button className="btn btn-primary europass-btn" onClick={() => {
-                  const link = document.createElement('a')
-                  link.href = '/Eurpass Cv.pdf'
-                  link.download = 'Eurpass Cv.pdf'
-                  link.click()
-                }}>
-                  🇪🇺 Download Europass CV
-                </button>
-                <button className="btn btn-secondary" onClick={() => window.open('https://github.com/Shammas-satti-00', '_blank')}>
-                  GitHub Profile
-                </button>
+                <a
+                  href="/Shammas Unity Game Developer Resume.pdf"
+                  download="Shammas Unity Game Developer Resume.pdf"
+                  className="btn-rect btn-rect-primary"
+                >
+                  Resume
+                </a>
+                <a
+                  href="/Shammas_Updated_CV.pdf"
+                  download="Shammas_Updated_CV.pdf"
+                  className="btn-rect"
+                >
+                  Standard CV
+                </a>
+                <a
+                  href="/Shammas Europass Standarad.pdf"
+                  download="Shammas Europass Standard.pdf"
+                  className="btn-rect"
+                >
+                  Europass CV
+                </a>
+                <a
+                  href="https://github.com/Shammas-satti-00"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-rect btn-rect-ghost"
+                >
+                  GitHub ↗
+                </a>
               </div>
             </div>
           </div>
@@ -259,9 +269,50 @@ const About = () => {
 
         .about-actions {
           display: flex;
-          gap: 0.75rem;
           flex-wrap: wrap;
-          margin-top: 1.5rem;
+          gap: 0.7rem;
+          margin-top: 1.75rem;
+          padding-top: 1.35rem;
+          border-top: 1px solid var(--border-color);
+        }
+
+        .btn-rect {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0.7rem 1.35rem;
+          border-radius: 4px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-secondary);
+          color: var(--text-primary);
+          font-size: 0.85rem;
+          font-weight: 700;
+          font-family: var(--font-sans);
+          letter-spacing: 0.02em;
+          text-decoration: none;
+          transition: all 0.2s ease;
+          white-space: nowrap;
+        }
+
+        .btn-rect:hover {
+          border-color: var(--text-primary);
+          background: var(--bg-tertiary);
+          transform: translateY(-1px);
+        }
+
+        .btn-rect-primary {
+          background: var(--btn-primary-bg);
+          border-color: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+        }
+
+        .btn-rect-primary:hover {
+          background: var(--btn-primary-hover);
+          border-color: var(--btn-primary-hover);
+        }
+
+        .btn-rect-ghost {
+          background: transparent;
         }
 
         /* ── Domain Cards ── */
@@ -395,15 +446,14 @@ const About = () => {
           .about-right { order: -1; }
           .bio-heading { font-size: 1.5rem; }
           .highlights-list { grid-template-columns: 1fr; }
-          .about-actions { justify-content: center; }
+          .about-actions { justify-content: flex-start; }
         }
 
-        @media (max-width: 480px) {
+        @media (max-width: 540px) {
           .about-bio-card { padding: 1.5rem; }
           .bio-heading { font-size: 1.3rem; }
           .domains-grid { grid-template-columns: 1fr; }
-          .about-actions { flex-direction: column; }
-          .about-actions .btn { width: 100%; justify-content: center; }
+          .btn-rect { flex: 1 1 calc(50% - 0.35rem); }
         }
       `}</style>
     </section>

@@ -14,7 +14,7 @@ import './App.css'
 function App() {
   const [isLoading, setIsLoading] = useState(true)
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'light'
+    return localStorage.getItem('theme') || 'dark'
   })
 
   useEffect(() => {

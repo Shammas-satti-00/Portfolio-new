@@ -7,10 +7,12 @@ const Contact = () => {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    website: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState(null)
+  const [lastSubmittedAt, setLastSubmittedAt] = useState(0)
 
   useEffect(() => {
     // Initialize EmailJS with your real public key
@@ -40,6 +42,18 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    // Honeypot check against automated bots
+    if (formData.website) {
+      setSubmitStatus('success')
+      setFormData({ name: '', email: '', subject: '', message: '', website: '' })
+      return
+    }
+    // Simple 30s cooldown to reduce accidental double-submits / spam
+    if (Date.now() - lastSubmittedAt < 30000) {
+      setSubmitStatus('cooldown')
+      setTimeout(() => setSubmitStatus(null), 4000)
+      return
+    }
     setIsSubmitting(true)
     setSubmitStatus(null)
     try {
@@ -59,8 +73,9 @@ const Contact = () => {
         '4ieIbVnWo_hCbLAeR'
       )
       if (result.status === 200) {
+        setLastSubmittedAt(Date.now())
         setSubmitStatus('success')
-        setFormData({ name: '', email: '', subject: '', message: '' })
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' })
       } else {
         setSubmitStatus('error')
       }
@@ -83,14 +98,14 @@ const Contact = () => {
     {
       icon: "📱",
       title: "Phone",
-      value: "+92 3703550503",
-      link: "tel:+92-3703550503"
+      value: "+92 370 3550503",
+      link: "tel:+923703550503"
     },
     {
       icon: "📍",
       title: "Location",
       value: "Islamabad, Pakistan",
-      link: "#"
+      link: ""
     }
   ]
 
@@ -101,16 +116,14 @@ const Contact = () => {
           <h2 className="section-title">Get In Touch</h2>
           <div className={`contact-intro ${isVisible ? 'fade-in' : ''}`}> 
             <p>
-              I'm always interested in new opportunities and exciting projects. 
-              Whether you have a question or just want to say hi, feel free to reach out!
+              Open to freelance projects, full-time game dev roles, or a quick chat about Unity and interactive systems.
             </p>
           </div>
           <div className="contact-content">
             <div className={`contact-info ${isVisible ? 'slide-in-left' : ''}`}> 
-              <h3>Let's Connect</h3>
+              <h3>Let&apos;s Connect</h3>
               <p>
-                Available for freelance and full-time roles from crafting immersive games to building intelligent systems.
-                 If your project needs a touch of creativity and code, I’m all in!
+                Have a game, prototype, or team role in mind? Drop a message using the form or reach out directly by email.
               </p>
               <div className="contact-details">
                 {contactInfo.map((info, index) => (
@@ -118,9 +131,13 @@ const Contact = () => {
                     <div className="contact-icon">{info.icon}</div>
                     <div className="contact-text">
                       <h4>{info.title}</h4>
-                      <a href={info.link} target="_blank" rel="noopener noreferrer">
-                        {info.value}
-                      </a>
+                      {info.link ? (
+                        <a href={info.link}>
+                          {info.value}
+                        </a>
+                      ) : (
+                        <span className="contact-plain-value">{info.value}</span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -155,6 +172,18 @@ const Contact = () => {
             </div>
             <div className={`contact-form-container ${isVisible ? 'slide-in-right' : ''}`}>
               <form onSubmit={handleSubmit} className="contact-form">
+                <div className="hp-field" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    type="text"
+                    id="website"
+                    name="website"
+                    value={formData.website}
+                    onChange={handleInputChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <div className="form-group">
                   <label htmlFor="name">Name</label>
                   <input
@@ -207,12 +236,17 @@ const Contact = () => {
                 </button>
                 {submitStatus === 'success' && (
                   <div className="success-message">
-                    🎉 Thank you! Your message has been sent successfully. I'll get back to you soon!
+                    Message sent. I&apos;ll get back to you soon.
+                  </div>
+                )}
+                {submitStatus === 'cooldown' && (
+                  <div className="info-message">
+                    Please wait a moment before sending another message.
                   </div>
                 )}
                 {submitStatus === 'error' && (
                   <div className="error-message">
-                    ❌ Failed to send message. Please check your EmailJS configuration:<br />• Make sure you've replaced the placeholder credentials with your actual EmailJS Service ID, Template ID, and Public Key<br />• Check the browser console for detailed error information
+                    Could not send the message right now. Please try again or email me directly at shammassatti00@gmail.com.
                   </div>
                 )}
               </form>
@@ -288,11 +322,16 @@ const Contact = () => {
           color: var(--text-primary);
           margin-bottom: 0.2rem;
         }
-        .contact-text a {
-          color: var(--accent-primary);
+        .contact-text a,
+        .contact-plain-value {
+          color: var(--text-primary);
           text-decoration: none;
-          font-size: 0.98rem;
-          word-break: break-all;
+          font-size: 0.96rem;
+          word-break: break-word;
+          transition: color 0.2s ease;
+        }
+        .contact-text a:hover {
+          color: var(--accent-secondary);
         }
         .social-links {
           margin-top: 2.5rem;
@@ -313,20 +352,20 @@ const Contact = () => {
           display: flex;
           align-items: center;
           gap: 0.8rem;
-          padding: 0.8rem 1rem;
-          background: var(--bg-secondary);
-          border-radius: 6px;
+          padding: 0.78rem 1rem;
+          background: var(--card-bg);
+          border-radius: 4px;
           text-decoration: none;
           color: var(--text-secondary);
-          transition: all 0.3s ease;
+          transition: all 0.2s ease;
           border: 1px solid var(--border-color);
-          font-weight: 500;
+          font-weight: 600;
           font-size: 0.9rem;
         }
         .social-button:hover {
-          background: var(--accent-primary);
-          color: #fff;
-          border-color: var(--accent-primary);
+          background: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+          border-color: var(--btn-primary-bg);
         }
         .social-button svg {
           flex-shrink: 0;
@@ -338,32 +377,34 @@ const Contact = () => {
         }
         .contact-form {
           background: var(--card-bg);
-          border-radius: 12px;
-          box-shadow: 0 2px 24px var(--card-shadow);
-          padding: 3rem;
+          border: 1px solid var(--border-color);
+          border-radius: 16px;
+          box-shadow: var(--shadow-light);
+          padding: 2.5rem;
           display: flex;
           flex-direction: column;
-          gap: 1.5rem;
+          gap: 1.35rem;
         }
         .form-group {
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          gap: 0.45rem;
         }
         .form-group label {
-          font-size: 1rem;
-          font-weight: 500;
+          font-size: 0.9rem;
+          font-weight: 600;
           color: var(--text-primary);
         }
         .form-group input,
         .form-group textarea {
           width: 100%;
-          padding: 0.8rem;
-          border: 2px solid var(--border-color);
-          border-radius: 8px;
-          font-size: 1rem;
-          transition: border-color 0.3s ease;
-          background: var(--card-bg);
+          padding: 0.78rem 0.9rem;
+          border: 1px solid var(--border-color);
+          border-radius: 4px;
+          font-size: 0.95rem;
+          font-family: var(--font-sans);
+          transition: border-color 0.2s ease;
+          background: var(--bg-secondary);
           color: var(--text-primary);
         }
         .form-group input:focus,
@@ -374,6 +415,15 @@ const Contact = () => {
         .form-group textarea {
           resize: vertical;
           min-height: 120px;
+        }
+        .hp-field {
+          position: absolute;
+          left: -9999px;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          opacity: 0;
+          pointer-events: none;
         }
         .success-message {
           margin-top: 1rem;

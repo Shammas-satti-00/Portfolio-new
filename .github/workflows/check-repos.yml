@@ -1,0 +1,44 @@
+name: Sync GitHub Repo Visibility
+
+on:
+  schedule:
+    # Runs once every day at 06:00 UTC to detect public <-> private changes
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - 'src/components/projects.jsx'
+      - 'scripts/check-repos.mjs'
+
+permissions:
+  contents: write
+
+jobs:
+  check_repos:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check Project Repository Visibility
+        run: npm run check-repos
+
+      - name: Commit Updated Repo Status Snapshot
+        run: |
+          if [ -n "$(git status --porcelain public/repo-status.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/repo-status.json
+            git commit -m "chore: update automated repo visibility status"
+            git push
+          else
+            echo "No repository visibility changes detected."
+          fi

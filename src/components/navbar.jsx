@@ -1,26 +1,26 @@
 import { useState, useEffect, useContext } from 'react'
 import { ThemeContext } from '../context/ThemeContext'
 
+const NAV_ITEMS = [
+  { id: 'home',       label: 'Home' },
+  { id: 'about',      label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects',   label: 'Projects' },
+  { id: 'skills',     label: 'Skills' },
+  { id: 'bootcamps',  label: 'Bootcamps' },
+  { id: 'contact',    label: 'Contact' },
+]
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const { theme, toggleTheme } = useContext(ThemeContext)
 
-  const navItems = [
-    { id: 'home',       label: 'Home' },
-    { id: 'about',      label: 'About' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects',   label: 'Projects' },
-    { id: 'skills',     label: 'Skills' },
-    { id: 'bootcamps',  label: 'Bootcamps' },
-    { id: 'contact',    label: 'Contact' },
-  ]
-
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50)
-      const sections = navItems.map(item => document.getElementById(item.id)).filter(Boolean)
+      const sections = NAV_ITEMS.map(item => document.getElementById(item.id)).filter(Boolean)
       let current = 'home'
       sections.forEach(section => {
         const rect = section.getBoundingClientRect()
@@ -50,14 +50,17 @@ const Navbar = () => {
 
         {/* Desktop links */}
         <div className={`nav-menu ${isMobileMenuOpen ? 'active' : ''}`}>
-          {navItems.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
-              onClick={() => scrollToSection(item.id)}
+              href={`#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToSection(item.id)
+              }}
               className={`nav-link ${activeSection === item.id ? 'nav-link-active' : ''}`}
             >
               <span className="nav-link-label">{item.label}</span>
-              {activeSection === item.id && <span className="nav-indicator" />}
             </a>
           ))}
         </div>
@@ -65,17 +68,28 @@ const Navbar = () => {
         <div className="nav-actions">
           {/* Dark / Light toggle */}
           <button
+            type="button"
             className="theme-toggle"
             onClick={toggleTheme}
             title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-            aria-label="Toggle theme"
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           >
             {theme === 'light' ? (
-              /* Moon icon — switch to dark */
-              <span role="img" aria-label="Moon" style={{ fontSize: '1.2rem' }}>🌙</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
             ) : (
-              /* Sun icon — switch to light */
-              <span role="img" aria-label="Sun" style={{ fontSize: '1.2rem' }}>☀️</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" />
+                <line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
             )}
           </button>
 
@@ -109,26 +123,25 @@ const Navbar = () => {
         }
 
         .nav-container {
-          max-width: 950px;
+          max-width: 960px;
           margin: 0 auto;
-          padding: 0.75rem 1.5rem;
+          padding: 0.65rem 1.25rem;
           display: flex;
           justify-content: space-between;
           align-items: center;
           border-radius: 100px;
           background: transparent;
-          transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           border: 1px solid transparent;
-          pointer-events: auto; /* Re-enable clicks on the container */
+          pointer-events: auto;
         }
 
         .navbar.scrolled .nav-container {
           background: var(--navbar-bg);
-          backdrop-filter: blur(24px);
-          -webkit-backdrop-filter: blur(24px);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
           border: 1px solid var(--border-color);
-          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.2), 
-                      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+          box-shadow: var(--shadow-medium);
         }
 
         .nav-logo {

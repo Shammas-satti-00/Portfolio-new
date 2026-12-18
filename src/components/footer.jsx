@@ -70,36 +70,36 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-main">
-          <div className="footer-section">
+          <div className="footer-brand">
             <h3 className="footer-title">
               <span className="ft-bracket">&lt;</span>Shammas<span className="ft-bracket">/&gt;</span>
             </h3>
             <p className="footer-description">
-              Unity game developer focused on building immersive, performant gameplay experiences.
-              C# | Unity 3D | Physics Simulation | Clean Architecture.
+              Unity game developer working with C#, 3D gameplay systems, physics simulations, and WebGL.
             </p>
             <div className="social-links">
               {socialLinks.map((social, index) => (
                 <a
                   key={index}
                   href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={social.url.startsWith('http') ? '_blank' : undefined}
+                  rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="social-link"
                   title={social.name}
+                  aria-label={social.name}
                 >
-                  <span className="social-icon">{social.icon}</span>
+                  {social.icon}
                 </a>
               ))}
             </div>
           </div>
 
           <div className="footer-section">
-            <h4 className="footer-subtitle">Quick Links</h4>
+            <h4 className="footer-subtitle">Navigation</h4>
             <ul className="footer-links">
               {quickLinks.map((link, index) => (
                 <li key={index}>
-                  <a 
+                  <a
                     href={link.href}
                     onClick={(e) => {
                       e.preventDefault()
@@ -115,22 +115,26 @@ const Footer = () => {
           </div>
 
           <div className="footer-section">
-            <h4 className="footer-subtitle">Services</h4>
+            <h4 className="footer-subtitle">Work</h4>
             <ul className="footer-links">
-              <li>Game Development</li>
-              <li>Unity 3d</li>
-              <li>Mobile games</li>
-              <li>AI/ML Practitioner</li>
-              <li>Consulting</li>
+              <li>Unity 3D / 2D</li>
+              <li>Gameplay Systems</li>
+              <li>Mobile Games</li>
+              <li>WebGL & Prototypes</li>
+              <li>AI / ML Projects</li>
             </ul>
           </div>
 
           <div className="footer-section">
-            <h4 className="footer-subtitle">Contact Info</h4>
+            <h4 className="footer-subtitle">Contact</h4>
             <div className="contact-info">
-              <p>📧 shammassatti00@gmail.com</p>
-              <p>📱 +92-3703550503</p>
-              <p>📍 Islamabad, Pakistan</p>
+              <a href="mailto:shammassatti00@gmail.com" className="contact-row">
+                shammassatti00@gmail.com
+              </a>
+              <a href="tel:+923703550503" className="contact-row">
+                +92 370 3550503
+              </a>
+              <p className="contact-location">Islamabad, Pakistan</p>
             </div>
           </div>
         </div>
@@ -138,20 +142,23 @@ const Footer = () => {
         <div className="footer-bottom">
           <div className="footer-bottom-content">
             <p className="copyright">
-              © {new Date().getFullYear()} Shammas. All rights reserved.
+              © {new Date().getFullYear()} Shammas-ul-Islam. All rights reserved.
             </p>
-            <p className="made-with">
-            
-            </p>
+            <div className="availability-pill">
+              <span className="availability-dot" />
+              <span>Open to freelance & full-time roles</span>
+            </div>
           </div>
         </div>
       </div>
 
       {showBackToTop && (
-        <button 
+        <button
+          type="button"
           className="back-to-top"
           onClick={scrollToTop}
           title="Back to top"
+          aria-label="Back to top"
         >
           ↑
         </button>
@@ -160,22 +167,8 @@ const Footer = () => {
       <style jsx>{`
         .footer {
           background: var(--footer-bg);
-          color: white;
           position: relative;
           border-top: 1px solid var(--footer-border);
-        }
-
-        .footer::before {
-          content: '';
-          position: absolute;
-          top: -1px;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 180px;
-          height: 2px;
-          background: var(--accent-gradient);
-          border-radius: 2px;
-          box-shadow: none;
         }
 
         .footer-content {
@@ -186,11 +179,12 @@ const Footer = () => {
 
         .footer-main {
           display: grid;
-          grid-template-columns: 1.4fr 1fr 1fr 1fr;
+          grid-template-columns: 1.5fr 0.9fr 1fr 1.2fr;
           gap: 3rem;
-          padding: 4rem 0 2.5rem;
+          padding: 4.5rem 0 3rem;
         }
 
+        .footer-brand,
         .footer-section {
           display: flex;
           flex-direction: column;
@@ -198,8 +192,9 @@ const Footer = () => {
 
         .footer-title {
           font-size: 1.5rem;
-          font-weight: 700;
-          margin-bottom: 1rem;
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          margin: 0 0 0.9rem;
           display: flex;
           align-items: center;
           gap: 2px;
@@ -207,69 +202,62 @@ const Footer = () => {
         }
 
         .ft-bracket {
-          background: var(--accent-gradient);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
-          font-family: 'JetBrains Mono', monospace;
+          color: var(--text-muted);
+          font-family: var(--font-mono);
           font-weight: 600;
         }
 
         .footer-description {
           color: var(--footer-text);
           line-height: 1.65;
-          margin-bottom: 1.5rem;
-          font-size: 0.88rem;
+          margin: 0 0 1.5rem;
+          font-size: 0.9rem;
+          max-width: 300px;
         }
 
         .social-links {
           display: flex;
-          gap: 0.7rem;
+          gap: 0.6rem;
         }
 
         .social-link {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
           width: 38px;
           height: 38px;
-          background: var(--bg-tertiary);
+          background: var(--card-bg);
           border: 1px solid var(--border-color);
-          border-radius: 10px;
-          color: var(--footer-text);
+          border-radius: 4px;
+          color: var(--text-secondary);
           text-decoration: none;
-          transition: all 0.25s ease;
+          transition: all 0.2s ease;
         }
 
         .social-link:hover {
-          background: var(--accent-gradient);
-          border-color: transparent;
-          color: white;
-          transform: translateY(-3px);
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .social-icon {
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          background: var(--btn-primary-bg);
+          border-color: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+          transform: translateY(-2px);
         }
 
         .footer-subtitle {
-          font-size: 1rem;
-          font-weight: 800;
-          letter-spacing: -0.01em;
-          margin-bottom: 1.1rem;
+          font-size: 0.76rem;
+          font-weight: 700;
+          font-family: var(--font-mono);
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          margin: 0 0 1.1rem;
           color: var(--text-primary);
-          font-family: var(--font-sans);
         }
 
         .footer-links {
           list-style: none;
           padding: 0;
+          margin: 0;
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          gap: 0.55rem;
         }
 
         .footer-links li {
@@ -285,18 +273,36 @@ const Footer = () => {
         }
 
         .footer-link:hover {
-          color: var(--accent-primary);
+          color: var(--text-primary);
         }
 
-        .contact-info p {
+        .contact-info {
+          display: flex;
+          flex-direction: column;
+          gap: 0.55rem;
+        }
+
+        .contact-row {
           color: var(--footer-text);
-          margin-bottom: 0.5rem;
+          text-decoration: none;
           font-size: 0.9rem;
+          transition: color 0.2s ease;
+          word-break: break-word;
+        }
+
+        .contact-row:hover {
+          color: var(--text-primary);
+        }
+
+        .contact-location {
+          color: var(--text-muted);
+          font-size: 0.88rem;
+          margin: 0.15rem 0 0;
         }
 
         .footer-bottom {
           border-top: 1px solid var(--footer-border);
-          padding: 1.5rem 0;
+          padding: 1.4rem 0;
         }
 
         .footer-bottom-content {
@@ -304,57 +310,82 @@ const Footer = () => {
           justify-content: space-between;
           align-items: center;
           flex-wrap: wrap;
-          gap: 0.75rem;
+          gap: 0.85rem;
         }
 
-        .copyright,
-        .made-with {
+        .copyright {
           color: var(--footer-text);
-          font-size: 0.85rem;
+          font-size: 0.84rem;
+          margin: 0;
+        }
+
+        .availability-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.78rem;
+          font-family: var(--font-mono);
+          color: var(--text-secondary);
+        }
+
+        .availability-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #10b981;
+          box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
         }
 
         .back-to-top {
           position: fixed;
           bottom: 28px;
           right: 28px;
-          width: 44px;
-          height: 44px;
-          background: var(--accent-gradient);
-          color: white;
-          border: none;
-          border-radius: 12px;
-          font-size: 1.3rem;
+          width: 42px;
+          height: 42px;
+          background: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+          border: 1px solid var(--btn-primary-bg);
+          border-radius: 4px;
+          font-size: 1.15rem;
+          font-weight: 700;
           cursor: pointer;
-          transition: all 0.25s ease;
+          transition: all 0.2s ease;
           z-index: 999;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+          box-shadow: var(--shadow-medium);
         }
 
         .back-to-top:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+          transform: translateY(-3px);
+          background: var(--btn-primary-hover);
+          border-color: var(--btn-primary-hover);
         }
 
-        @media (max-width: 1200px) {
-          .footer-main { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 768px) {
+        @media (max-width: 980px) {
           .footer-main {
             grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            padding: 3rem 0 1.5rem;
+            gap: 2.5rem;
           }
-          .footer-bottom-content { flex-direction: column; text-align: center; }
         }
 
-        @media (max-width: 480px) {
-          .footer-main { grid-template-columns: 1fr; gap: 1.5rem; }
-          .social-links { justify-content: flex-start; }
-          .back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 1.1rem; }
+        @media (max-width: 560px) {
+          .footer-main {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 3rem 0 2rem;
+          }
+          .footer-bottom-content {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .back-to-top {
+            bottom: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+          }
         }
       `}</style>
     </footer>

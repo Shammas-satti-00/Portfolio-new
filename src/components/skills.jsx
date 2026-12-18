@@ -16,117 +16,129 @@ const Skills = () => {
 
   const skillCategories = [
     {
-      title: 'Game Dev Core',
-      icon: '🎮',
-      color: '#0f172a',
-      desc: 'Building immersive, performant gameplay using industry-standard tools.',
+      title: 'Unity & Gameplay',
+      code: '01',
+      accent: '#3b82f6',
+      desc: 'Daily tools I use to build gameplay mechanics, controls, and levels.',
       skills: [
-        { name: 'Unity 3D / 2D', detail: 'Game loop architecture, physics integration, prefab systems, UI Canvas' },
-        { name: 'C# Scripting', detail: 'Advanced OOP, delegates, events, coroutines, clean architecture' },
-        { name: 'Weapon & Combat Systems', detail: 'Modular weapons, rotation calc, cooldowns, firing VFX' },
-        { name: 'Level Design', detail: '3D scene construction, chunk-based layouts, material application' },
+        { name: 'Unity 3D / 2D', detail: 'Prefabs, physics setup, animations, UI Canvas, WebGL builds' },
+        { name: 'C# Scripting', detail: 'OOP, events, coroutines, player and game-state managers' },
+        { name: 'Combat & Controls', detail: 'Weapons, cooldowns, firing VFX, flight and vehicle handling' },
+        { name: 'Level Setup', detail: '3D scenes, chunk-based layouts, checkpoints, mission flow' },
       ],
     },
     {
-      title: 'Graphics & Low-Level',
-      icon: '⚡',
-      color: '#3b82f6',
-      desc: 'Understanding graphics pipelines, physics engines, and deep optimizations.',
+      title: 'Graphics & Performance',
+      code: '02',
+      accent: '#0ea5e9',
+      desc: 'C++ basics, custom rendering, game physics math, and debugging.',
       skills: [
-        { name: 'C++ Programming', detail: 'Memory management, data structures, algorithm efficiency' },
-        { name: 'OpenGL / Shaders', detail: '2D/3D custom graphics rendering, matrix math, coordinate spaces' },
-        { name: 'Physics & Vectors', detail: 'Raycasting, rigidbodies, velocity, flight simulation movement' },
-        { name: 'Optimization & Debugging', detail: 'Unity Profiler, GC reduction, level chunking, LOD systems' },
+        { name: 'C++', detail: 'Pointers, OOP, data structures, OpenGL game projects' },
+        { name: 'OpenGL & Shaders', detail: '2D/3D rendering, collisions, and basic shader work' },
+        { name: 'Physics & Math', detail: 'Raycasting, Rigidbodies, vectors, drag and flight forces' },
+        { name: 'Debugging & Profiling', detail: 'Unity Profiler, draw calls, frame-rate fixes, QA logs' },
       ],
     },
     {
-      title: 'AI & Workflows',
-      icon: '🧠',
-      color: '#0ea5e9',
-      desc: 'Incorporating intelligent features, team workflows, and full-stack utilities.',
+      title: 'AI, Web & Web3',
+      code: '03',
+      accent: '#10b981',
+      desc: 'Enemy AI, web apps, backend basics, and recent browser/Web3 work.',
       skills: [
-        { name: 'Game AI Systems', detail: 'State machines, pathfinding, NPC behavior, combat tracking' },
-        { name: 'Git / Version Control', detail: 'GitHub, branching workflows, conflict resolution' },
-        { name: 'Python & NLP', detail: 'Integrating sentiment models, automation scripting' },
-        { name: 'Node.js & MongoDB', detail: 'Backend support, database management, simple REST APIs' },
+        { name: 'Game AI', detail: 'State machines, GOAP planning, enemy tracking' },
+        { name: 'Git & GitHub', detail: 'Branching, pull requests, and team repos' },
+        { name: 'Python & Full-Stack', detail: 'Flask APIs, React, Node.js, MongoDB, PyTorch/OpenCV' },
+        { name: 'WebGL & Web3', detail: 'Three.js browser games, Solidity, wallet and claim flows' },
       ],
     },
   ]
 
   const tags = [
-    'Gameplay Programming', 'Physics Simulation', 'Level Generation',
-    'Weapon Systems', 'Performance Optimization', 'Vector Mathematics',
-    'Custom Tool Development', 'Chunk-Based Levels', 'Unity Profiling', 'OpenGL Rendering',
-    'Photon PUN', 'State Machines',
+    'Unity 3D & 2D', 'C# Gameplay', 'Flight Physics',
+    'Vehicle Controllers', 'Photon PUN', 'Three.js / WebGL',
+    'GOAP AI', 'State Machines', 'Unity Profiler',
+    'OpenGL (C++)', 'Solidity / Web3', 'Git & GitHub',
   ]
+
+  const activeCategory = skillCategories[activeCard]
 
   return (
     <section id="skills" className="skills-section">
       <div className="section-container">
-        <h2 className="section-title">Skills & Expertise</h2>
-        <p className="section-subtitle">
-          Specialized in gameplay engineering, physics simulations, and interactive systems — built for real shipped titles.
-        </p>
+        <div className="skills-header">
+          <div>
+            <h2 className="section-title">Skills & Stack</h2>
+            <p className="section-subtitle">
+              Tools and technologies I use across Unity games, prototypes, and web projects.
+            </p>
+          </div>
 
-        {/* ── Category Tabs ── */}
-        <div className={`skills-tabs ${isVisible ? 'tabs-visible' : ''}`}>
-          {skillCategories.map((cat, i) => (
-            <button
-              key={i}
-              className={`skill-tab ${activeCard === i ? 'skill-tab-active' : ''}`}
-              style={{ '--tab-color': cat.color }}
-              onClick={() => setActiveCard(i)}
-            >
-              <span className="tab-icon">{cat.icon}</span>
-              <span>{cat.title}</span>
-            </button>
-          ))}
+          {/* ── Clean Tab Switcher ── */}
+          <div className={`skills-tabs ${isVisible ? 'tabs-visible' : ''}`}>
+            {skillCategories.map((cat, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`skill-tab ${activeCard === i ? 'skill-tab-active' : ''}`}
+                onClick={() => setActiveCard(i)}
+              >
+                <span className="tab-code">{cat.code}</span>
+                <span>{cat.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* ── Active Skill Panel ── */}
-        <div className={`skills-panel ${isVisible ? 'panel-visible' : ''}`}>
-          {skillCategories.map((cat, i) => (
-            <div
-              key={i}
-              className={`skill-panel-content ${activeCard === i ? 'panel-active' : ''}`}
-              style={{ '--panel-color': cat.color }}
-            >
-              <div className="panel-bg-glow"></div>
-              <div className="panel-header">
-                <div className="panel-icon">{cat.icon}</div>
-                <div>
-                  <h3 className="panel-title">{cat.title}</h3>
-                  <p className="panel-desc">{cat.desc}</p>
-                </div>
-              </div>
+        <div className={`skills-panel ${isVisible ? 'panel-visible' : ''}`} style={{ '--panel-accent': activeCategory.accent }}>
+          <div className="panel-top-line" />
 
-              <div className="panel-skills-grid">
-                {cat.skills.map((skill, si) => (
-                  <div key={si} className="panel-skill-item" style={{ animationDelay: `${si * 0.07}s` }}>
-                    <div className="psi-left">
-                      <div className="psi-dot" style={{ background: cat.color }}></div>
-                    </div>
-                    <div>
-                      <p className="psi-name">{skill.name}</p>
-                      <p className="psi-detail">{skill.detail}</p>
-                    </div>
-                  </div>
-                ))}
+          <div key={activeCard} className="skill-panel-content">
+            <div className="panel-header">
+              <span className="panel-code">{activeCategory.code}</span>
+              <div>
+                <h3 className="panel-title">{activeCategory.title}</h3>
+                <p className="panel-desc">{activeCategory.desc}</p>
               </div>
             </div>
-          ))}
+
+            <div className="panel-skills-grid">
+              {activeCategory.skills.map((skill, si) => (
+                <div
+                  key={si}
+                  className="panel-skill-item"
+                  style={{ animationDelay: `${si * 0.05}s` }}
+                >
+                  <div className="psi-marker" />
+                  <div className="psi-copy">
+                    <p className="psi-name">{skill.name}</p>
+                    <p className="psi-detail">{skill.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* ── Specialization Tags ── */}
+        {/* ── Core Focus Areas (Clean Banner Header + Unobstructed Tags) ── */}
         <div className={`spec-box ${isVisible ? 'spec-visible' : ''}`}>
-          <div className="spec-glow"></div>
-          <h4 className="spec-heading">Areas of Specialization</h4>
-          <div className="spec-tags">
-            {tags.map((tag, i) => (
-              <span key={i} className="spec-tag" style={{ animationDelay: `${i * 0.04}s` }}>
-                {tag}
-              </span>
-            ))}
+          <div className="spec-banner-wrap">
+            <img
+              src="/Build, Innovate, Explore.png"
+              alt="Software Engineer, Game Developer, Simulation Enthusiast"
+              className="spec-banner-img"
+              loading="lazy"
+            />
+          </div>
+          <div className="spec-content">
+            <h4 className="spec-heading">Core Focus Areas</h4>
+            <div className="spec-tags">
+              {tags.map((tag, i) => (
+                <span key={i} className="spec-tag" style={{ animationDelay: `${i * 0.025}s` }}>
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -134,23 +146,64 @@ const Skills = () => {
       <style jsx>{`
         .skills-section {
           background: var(--bg-secondary);
-          padding: 100px 0;
-          align-items: flex-start;
+          padding: 96px 0;
           position: relative;
+        }
+
+        .section-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 24px;
+        }
+
+        .skills-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 2rem;
+          flex-wrap: wrap;
+          margin-bottom: 2.5rem;
+        }
+
+        .section-title {
+          font-size: 2.75rem;
+          font-weight: 800;
+          color: var(--text-primary);
+          letter-spacing: -0.03em;
+          line-height: 1.05;
+          margin: 0 0 0.65rem;
+          text-align: left;
+        }
+
+        .section-title::after {
+          margin: 12px 0 0;
+        }
+
+        .section-subtitle {
+          font-size: 1rem;
+          color: var(--text-secondary);
+          max-width: 520px;
+          line-height: 1.6;
+          margin: 0;
+          text-align: left;
         }
 
         /* ── Tabs ── */
         .skills-tabs {
           display: flex;
-          gap: 0.75rem;
-          margin-bottom: 2.5rem;
+          gap: 0.35rem;
           flex-wrap: wrap;
+          background: var(--card-bg);
+          padding: 5px;
+          border-radius: 8px;
+          border: 1px solid var(--border-color);
+          box-shadow: var(--shadow-light);
           opacity: 0;
-          transform: translateY(20px);
+          transform: translateY(16px);
         }
 
         .tabs-visible {
-          animation: fadeUp 0.6s ease forwards;
+          animation: fadeUp 0.55s ease forwards;
         }
 
         @keyframes fadeUp {
@@ -158,315 +211,284 @@ const Skills = () => {
         }
 
         .skill-tab {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          padding: 0.75rem 1.6rem;
-          background: var(--card-bg);
-          border: 1px solid var(--border-color);
-          border-radius: 50px;
-          font-size: 0.95rem;
+          padding: 0.58rem 1.05rem;
+          background: transparent;
+          border: 1px solid transparent;
+          border-radius: 4px;
+          font-size: 0.85rem;
           font-weight: 600;
-          font-family: inherit;
-          color: var(--text-muted);
+          font-family: var(--font-sans);
+          color: var(--text-secondary);
           cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.2s ease;
+          white-space: nowrap;
         }
 
         .skill-tab:hover {
           color: var(--text-primary);
-          border-color: var(--tab-color, var(--accent-primary));
-          transform: translateY(-2px);
+          background: var(--bg-tertiary);
         }
 
         .skill-tab-active {
-          background: var(--tab-color, var(--accent-primary));
-          border-color: var(--tab-color, var(--accent-primary));
-          color: white;
-          box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--tab-color, var(--accent-primary)) 60%, transparent);
-          transform: translateY(-2px);
+          background: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
         }
 
-        .tab-icon { font-size: 1.1rem; }
+        .skill-tab-active:hover {
+          background: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+        }
 
-        /* ── Panel ── */
+        .tab-code {
+          font-size: 0.72rem;
+          font-family: var(--font-mono);
+          opacity: 0.65;
+        }
+
+        /* ── Active Panel ── */
         .skills-panel {
-          background: rgba(15, 23, 42, 0.02);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border: 1px solid var(--border-color);
-          border-radius: 24px;
-          padding: 3.5rem;
-          margin-bottom: 3rem;
-          min-height: 340px;
           position: relative;
+          background: var(--card-bg);
+          border: 1px solid var(--border-color);
+          border-radius: 16px;
+          padding: 2.5rem;
+          margin-bottom: 2rem;
           overflow: hidden;
+          box-shadow: var(--shadow-light);
           opacity: 0;
-          transform: translateY(24px);
-          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
-        }
-
-        [data-theme="dark"] .skills-panel {
-          background: rgba(15, 23, 42, 0.4);
-          border: 1px solid rgba(255, 255, 255, 0.05);
+          transform: translateY(20px);
         }
 
         .panel-visible {
-          animation: fadeUp 0.65s 0.1s ease forwards;
+          animation: fadeUp 0.6s 0.08s ease forwards;
+        }
+
+        .panel-top-line {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: var(--panel-accent);
+          opacity: 0.85;
+          transition: background 0.3s ease;
         }
 
         .skill-panel-content {
-          display: none;
-          position: relative;
-        }
-        
-        .panel-bg-glow {
-          position: absolute;
-          top: -30%;
-          right: -10%;
-          width: 50%;
-          height: 100%;
-          background: var(--panel-color);
-          filter: blur(120px);
-          opacity: 0.12;
-          pointer-events: none;
-          border-radius: 50%;
-          transition: all 0.5s ease;
-        }
-        
-        [data-theme="light"] .panel-bg-glow {
-          opacity: 0.06;
-        }
-
-        .panel-active {
-          display: block;
-          animation: panelIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation: panelIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes panelIn {
-          from { opacity: 0; transform: translateY(16px); }
+          from { opacity: 0; transform: translateY(10px); }
           to   { opacity: 1; transform: translateY(0); }
         }
 
         .panel-header {
           display: flex;
-          align-items: flex-start;
-          gap: 1.5rem;
-          margin-bottom: 2.5rem;
-          padding-bottom: 1.5rem;
+          align-items: baseline;
+          gap: 1.25rem;
+          margin-bottom: 2rem;
+          padding-bottom: 1.35rem;
           border-bottom: 1px solid var(--border-color);
-          position: relative;
-          z-index: 2;
         }
 
-        .panel-icon {
-          font-size: 2.5rem;
-          flex-shrink: 0;
-          background: var(--bg-tertiary);
-          width: 64px;
-          height: 64px;
-          border-radius: 16px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .panel-code {
+          font-size: 0.85rem;
+          font-weight: 700;
+          font-family: var(--font-mono);
+          color: var(--panel-accent);
+          padding: 0.25rem 0.6rem;
+          border-radius: 4px;
           border: 1px solid var(--border-color);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+          background: var(--bg-secondary);
+          flex-shrink: 0;
         }
 
         .panel-title {
-          font-size: 1.7rem;
+          font-size: 1.55rem;
           font-weight: 800;
           color: var(--text-primary);
-          margin-bottom: 0.5rem;
+          margin: 0 0 0.35rem;
           letter-spacing: -0.02em;
         }
 
         .panel-desc {
-          font-size: 1rem;
-          color: var(--text-muted);
-          line-height: 1.6;
+          font-size: 0.95rem;
+          color: var(--text-secondary);
+          line-height: 1.55;
+          margin: 0;
         }
 
         .panel-skills-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
-          gap: 1.5rem;
-          position: relative;
-          z-index: 2;
+          gap: 1.15rem;
         }
 
         .panel-skill-item {
           display: flex;
-          gap: 1.25rem;
+          gap: 1rem;
           align-items: flex-start;
-          padding: 1.25rem 1.5rem;
+          padding: 1.35rem 1.45rem;
           background: var(--bg-secondary);
-          border-radius: 16px;
+          border-radius: 10px;
           border: 1px solid var(--border-color);
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: border-color 0.2s ease, transform 0.25s ease;
           opacity: 0;
-          animation: fadeUp 0.4s ease forwards;
-          position: relative;
-          overflow: hidden;
-          z-index: 1;
-        }
-        
-        .panel-skill-item::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(135deg, transparent, var(--panel-color));
-          opacity: 0;
-          transition: opacity 0.3s ease;
-          z-index: -1;
-        }
-
-        .panel-active .panel-skill-item {
-          opacity: 0;
-          animation: fadeUp 0.4s ease forwards;
+          animation: fadeUp 0.35s ease forwards;
         }
 
         .panel-skill-item:hover {
-          border-color: var(--panel-color);
-          transform: translateY(-4px);
-          box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--panel-color) 40%, transparent);
-        }
-        
-        .panel-skill-item:hover::before {
-          opacity: 0.05;
+          border-color: var(--panel-accent);
+          transform: translateY(-2px);
         }
 
-        .psi-left {
-          padding-top: 6px;
+        .psi-marker {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--panel-accent);
+          margin-top: 0.45rem;
           flex-shrink: 0;
         }
 
-        .psi-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          box-shadow: 0 0 10px var(--panel-color);
+        .psi-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
         }
 
         .psi-name {
-          font-size: 1.05rem;
+          font-size: 1rem;
           font-weight: 700;
           color: var(--text-primary);
-          margin-bottom: 0.3rem;
+          margin: 0;
         }
 
         .psi-detail {
-          font-size: 0.85rem;
-          color: var(--text-muted);
+          font-size: 0.87rem;
+          color: var(--text-secondary);
           line-height: 1.5;
+          margin: 0;
         }
 
-        /* ── Spec Tags Box ── */
+        /* ── Core Focus Areas Card (Banner Header + Clean Tags Below) ── */
         .spec-box {
-          background: rgba(15, 23, 42, 0.02);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
+          background: var(--card-bg);
           border: 1px solid var(--border-color);
-          border-radius: 24px;
-          padding: 3rem;
+          border-radius: 16px;
+          padding: 0;
           text-align: center;
           opacity: 0;
           transform: translateY(20px);
-          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
-          position: relative;
+          box-shadow: var(--shadow-medium);
           overflow: hidden;
-          z-index: 1;
-        }
-
-        .spec-glow {
-          position: absolute;
-          top: -50%;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 80%;
-          height: 100%;
-          background: var(--accent-primary);
-          filter: blur(120px);
-          opacity: 0.1;
-          pointer-events: none;
-          border-radius: 50%;
-          z-index: -1;
         }
 
         [data-theme="dark"] .spec-box {
-          background: rgba(15, 23, 42, 0.4);
-          border: 1px solid rgba(255, 255, 255, 0.05);
+          background: #0a0d16;
+          border-color: rgba(255, 255, 255, 0.08);
         }
-        
-        [data-theme="dark"] .spec-glow {
-          opacity: 0.2;
+
+        .spec-banner-wrap {
+          width: 100%;
+          background: #060812;
+          border-bottom: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .spec-banner-wrap {
+          border-bottom-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .spec-banner-img {
+          width: 100%;
+          height: auto;
+          display: block;
+        }
+
+        .spec-content {
+          padding: 2rem 2.25rem 2.25rem;
         }
 
         .spec-visible {
-          animation: fadeUp 0.65s 0.25s ease forwards;
+          animation: fadeUp 0.65s 0.18s ease forwards;
         }
 
         .spec-heading {
-          font-size: 1.2rem;
-          font-weight: 800;
-          color: var(--text-primary);
-          margin-bottom: 1.75rem;
-          letter-spacing: -0.01em;
+          font-size: 0.78rem;
+          font-weight: 700;
+          font-family: var(--font-mono);
+          text-transform: uppercase;
+          letter-spacing: 0.12em;
+          color: var(--text-muted);
+          margin: 0 0 1.3rem;
         }
 
         .spec-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.8rem;
+          gap: 0.6rem;
           justify-content: center;
+          max-width: 880px;
+          margin: 0 auto;
         }
 
         .spec-tag {
-          font-size: 0.85rem;
-          font-weight: 500;
-          font-family: 'JetBrains Mono', monospace;
-          padding: 8px 18px;
-          border-radius: 100px;
-          background: rgba(15, 23, 42, 0.04);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
+          font-size: 0.8rem;
+          font-weight: 600;
+          font-family: var(--font-mono);
+          padding: 6px 14px;
+          border-radius: 4px;
+          background: var(--bg-secondary);
           color: var(--text-secondary);
           border: 1px solid var(--border-color);
           cursor: default;
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.2s ease;
           opacity: 0;
-          animation: fadeUp 0.4s ease forwards;
-        }
-        
-        [data-theme="dark"] .spec-tag {
-          background: rgba(255, 255, 255, 0.05);
-          border-color: rgba(255, 255, 255, 0.1);
+          animation: fadeUp 0.35s ease forwards;
         }
 
-        .spec-visible .spec-tag { opacity: 0; animation: fadeUp 0.4s ease forwards; }
+        [data-theme="dark"] .spec-tag {
+          background: rgba(255, 255, 255, 0.04);
+          border-color: rgba(255, 255, 255, 0.1);
+          color: #cbd5e1;
+        }
 
         .spec-tag:hover {
-          background: var(--text-primary);
-          border-color: var(--text-primary);
-          color: var(--bg-primary);
-          transform: translateY(-3px) scale(1.02);
-          box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+          background: var(--btn-primary-bg);
+          border-color: var(--btn-primary-bg);
+          color: var(--btn-primary-text);
+          transform: translateY(-2px);
         }
 
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-          .skills-panel { padding: 2rem; }
-          .panel-skills-grid { grid-template-columns: 1fr; gap: 1rem; }
-          .panel-header { flex-direction: column; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1rem; }
-          .skill-tab { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
-          .spec-box { padding: 2rem 1.5rem; }
+        @media (max-width: 900px) {
+          .skills-header {
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          .panel-skills-grid {
+            grid-template-columns: 1fr;
+          }
         }
 
-        @media (max-width: 480px) {
-          .skills-tabs { gap: 0.5rem; }
+        @media (max-width: 640px) {
+          .skills-section { padding: 64px 0; }
+          .section-title { font-size: 2.15rem; }
           .skills-panel { padding: 1.5rem; }
-          .panel-skill-item { padding: 1rem; }
-          .spec-tag { padding: 6px 14px; font-size: 0.8rem; }
+          .panel-header {
+            flex-direction: column;
+            gap: 0.7rem;
+          }
+          .skill-tab {
+            padding: 0.5rem 0.85rem;
+            font-size: 0.8rem;
+          }
+          .spec-content {
+            padding: 1.5rem 1.25rem 1.75rem;
+          }
         }
       `}</style>
     </section>
